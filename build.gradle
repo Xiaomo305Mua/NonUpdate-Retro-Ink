@@ -48,3 +48,12 @@ processResources {
         exclude 'mcmod.info'
     }
 }
+
+jar {
+    manifest {
+        attributes(
+            'TweakClass': 'gblodb.nonupdate.NonUpdateTweaker',
+            'Fabric-Loom-Mixin-Remap-Type': 'mixin'
+        )
+    }
+}
