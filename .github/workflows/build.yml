@@ -33,7 +33,7 @@ jobs:
       - name: Set up Gradle
         uses: gradle/actions/setup-gradle@v4
         with:
-          gradle-version: 8.10
+          gradle-version: '8.10'
 
       - name: Resolve version
         id: ver
@@ -49,7 +49,9 @@ jobs:
           echo "version=$VERSION" >> "$GITHUB_OUTPUT"
 
       - name: Build
-        run: gradle build --no-daemon -PmodVersion=${{ steps.ver.outputs.version }}
+        run: |
+          gradle --version
+          gradle build --no-daemon -PmodVersion=${{ steps.ver.outputs.version }}
 
       - name: Upload artifact
         uses: actions/upload-artifact@v4
