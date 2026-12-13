@@ -25,7 +25,9 @@ public class URLTransformer implements IClassTransformer {
             if (classNode.methods != null) {
                 for (MethodNode methodNode : classNode.methods) {
                     if (methodNode.instructions != null) {
-                        for (AbstractInsnNode abstractInsnNode : methodNode.instructions) {
+                        for (AbstractInsnNode abstractInsnNode = methodNode.instructions.getFirst();
+                             abstractInsnNode != null;
+                             abstractInsnNode = abstractInsnNode.getNext()) {
                             if (abstractInsnNode instanceof MethodInsnNode) {
                                 MethodInsnNode methodInsnNode = (MethodInsnNode) abstractInsnNode;
                                 if (methodInsnNode.owner.equals("java/net/URL") && methodInsnNode.name.equals("openConnection") && methodInsnNode.desc.equals("()Ljava/net/URLConnection;")) {
