@@ -25,7 +25,6 @@ minecraft {
 processResources {
     def p = { String k -> project.hasProperty(k) ? project.property(k) : "" }
     def mcModInfoProps = [
-        'modId'           : p('modId'),
         'modName'         : p('modName'),
         'modDescription'  : p('modDescription'),
         'modVersion'      : p('modVersion'),
