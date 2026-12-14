@@ -11,8 +11,7 @@
 阻止不必要的网络连接以加快游戏启动速度
 
 ## 使用
-- 在配置文件 `nonupdate-retro.json` 的 `targets` 中添加内部名（用 `.` 分隔）  
-- 即可拦截对应连接
+- 在配置文件 `nonupdate-retro.json` 的 `targets` 中添加内部名（用 `.` 分隔），即可拦截对应连接
 - 将 `debugMode` 设为 `true`，日志将记录所有连接尝试
 
 ## 开源协议
